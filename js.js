@@ -35,17 +35,16 @@ fetch(url + "/products")
 
 })
 console.log(seller)
-function sellerProfile(id){    
+function sellerProfile(id,aId){    
     console.log(CreatorSidebar);
     $(CreatorSidebar).toggleClass("right300");
+    var url = "https://robocode-json.artem4ikk02.workers.dev/Domovovon/Project-1"
 
-    if(id==1 || id==2 || id==3){
-
-    }
+fetch(url + "/users")
+.then(async function(response){
+    var users = await response.json()
     
-    if(id==4){
-        
-    }
-    if(id==5 || id==6 || id==7){
 
-    }
+
+});
+};
