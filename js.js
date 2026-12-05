@@ -1,7 +1,8 @@
 var productGrid = document.getElementById("product-grid");
 var CreatorSidebar = document.getElementsByClassName("creator-sidebar")[0];
 var seller = document.getElementsByClassName("seller");
-
+var productsArray = [];
+var cartarray = [];
 var sellerFlag = 0;
 
 var url = "https://robocode-json.artem4ikk02.workers.dev/Domovovon/Project-1"
@@ -9,7 +10,7 @@ var url = "https://robocode-json.artem4ikk02.workers.dev/Domovovon/Project-1"
 fetch(url + "/products")
 .then(async function(response){
     var products = await response.json()
-    var productsArray = [];
+    productsArray = [];
     products.forEach(element => {
         var productDiv = document.createElement("div")
         productDiv.classList.add("product");
@@ -22,7 +23,7 @@ fetch(url + "/products")
                 <h2>${element.price}</h2>
                 </div>
                 <img src="${element.photo_url}">
-                <button><center><h1>Add to cart</h1></center></button>
+                <button onclick="addToCart(${element.id})"><center><h1>Add to cart</h1></center></button>
                 <button><center><h1 class="seller" onclick="sellerProfile(${element.authorid},${element.authorid})">See seller profile</h1></center></button>
 
 
@@ -48,3 +49,52 @@ fetch(url + "/users")
 
 });
 };
+
+var cartdiv = document.getElementById("cartdiv")
+var cartstate = 0;
+
+document.getElementById("cart").addEventListener("click", function(){
+    if(cartstate == 0){
+    document.getElementById("cartdiv").style.left = "85px";
+    cartstate = 1;
+    }else{
+    document.getElementById("cartdiv").style.left = "-600px";
+    cartstate = 0;
+    }
+});
+
+function addToCart(elementid){
+    var product = productsArray.find(function(p){
+        return p.id = elementid;
+    });
+    
+    cartarray.push(product);
+    drawCart();
+}
+
+function removeFromCart(productid){
+
+}
+
+function drawCart(){
+cartdiv.innerHTML = ' '
+    cartarray.forEach(element => {
+    var productInCartDiv = document.createElement("div")
+    productInCartDiv.innerHTML =`
+    <img src="${element.photo_url}" alt="Product">
+
+            <div class="cart-info">
+                <h3>${element.name}</h3>
+                <p>${element.description}</p>
+                <h2>${element.price}</h2>
+            </div>
+
+            <button class="remove-cart"
+                onclick="removeFromCart(${element.id})">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+    `
+        cartdiv.append(productInCartDiv);
+    });
+    console.log(cartarray);
+}
