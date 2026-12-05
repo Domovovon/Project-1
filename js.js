@@ -1,5 +1,5 @@
 var productGrid = document.getElementById("product-grid");
-var CreatorSidebar = document.getElementsByClassName("creator-sidebar");
+var CreatorSidebar = document.getElementsByClassName("creator-sidebar")[0];
 var seller = document.getElementsByClassName("seller");
 
 var sellerFlag = 0;
@@ -36,14 +36,9 @@ fetch(url + "/products")
 })
 console.log(seller)
 function sellerProfile(id){
-    if(sellerFlag == 0){
-    console.log("Seller profile clicked for seller ID:", id);
-    // Here you can add the code to display the seller profile in the sidebar
-    CreatorSidebar.style.right = "300px";
-    sellerFlag = 1;
-}else{
-    CreatorSidebar.style.right = "0";
-    sellerFlag = 0;
-}
+    
+    console.log(CreatorSidebar);
+    
+    $(CreatorSidebar).toggleClass("right300");
 
 };
