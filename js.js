@@ -43,7 +43,15 @@ function sellerProfile(id,aId){
 fetch(url + "/users")
 .then(async function(response){
     var users = await response.json()
-    
+    var user = users.find(user => user.id === aId);
+   if (user) {
+       // Populate the sidebar with user information
+       CreatorSidebar.innerHTML = `
+           <h2>${user.name}</h2>
+           <p>Email: ${user.email}</p>
+           <img src="${user.photo_url}" alt="${user.name}">
+       `;
+   }
 
 
 });

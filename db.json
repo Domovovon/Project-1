@@ -2,22 +2,22 @@
     "users": [
         {
             "id": 1,
-            "name": "Gorobshik54",
-            "email": "vovan.korosten@gmail.com",
+            "name": "Toby Fox",
+            "email": "tobyfox[BIG_SHOT]@gmail.com",
             "photo_url": "https://static.wikia.nocookie.net/p__/images/e/e3/Flowery_Battle.png/revision/latest?cb=20260818203015&path-prefix=protagonist",
             "balance": -1
         },
         {
             "id": 2,
-            "name": "XxDomovovonNotScamerxX",
-            "email": "dmitrosolod2020@gmail.com",
+            "name": "Chad and Jaren",
+            "email": "cupheadbusisness@gmail.com",
             "photo_url": "https://example.com/photo2.jpg",
             "balance": 2000
         },
         {
             "id": 3,
-            "name": "Toby Fox",
-            "email": "tobyfox[BIG_SHOT]@gmail.com",
+            "name": "Zote",
+            "email": "ZoteB0aT_C-of S0rr0w@gmail.com",
             "photo_url": "https://i.scdn.co/image/ab67616100005174cce32307d0f312e8faf01bae",
             "balance": 15616071072,
             "creator": "toby"
