@@ -23,7 +23,7 @@ fetch(url + "/products")
                 </div>
                 <img src="${element.photo_url}">
                 <button><center><h1>Add to cart</h1></center></button>
-                <button><center><h1 class="seller" onclick="sellerProfile(${element.authorid})">See seller profile</h1></center></button>
+                <button><center><h1 class="seller" onclick="sellerProfile(${element.authorid},${element.authorid})">See seller profile</h1></center></button>
 
 
         `
@@ -35,10 +35,17 @@ fetch(url + "/products")
 
 })
 console.log(seller)
-function sellerProfile(id){
-    
+function sellerProfile(id){    
     console.log(CreatorSidebar);
-    
     $(CreatorSidebar).toggleClass("right300");
 
-};
+    if(id==1 || id==2 || id==3){
+
+    }
+    
+    if(id==4){
+        
+    }
+    if(id==5 || id==6 || id==7){
+
+    }
