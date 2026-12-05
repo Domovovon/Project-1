@@ -48,9 +48,9 @@ fetch(url + "/users")
        // Populate the sidebar with user information
        CreatorSidebar.innerHTML = `
            <h2>${user.name}</h2>
-           <p>Email: ${user.email}</p>
-           <img src="${user.photo_url}" alt="${user.name}">
-       `;
+           <p>Email: ${user.email}</p>`;
+           //<img src="${user.photo_url}" alt="${user.name}">
+       
    }
 
 
