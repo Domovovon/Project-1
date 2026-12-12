@@ -66,38 +66,61 @@ function sellerProfile(id, aId) {
 });
 };
 
-var cartdiv = document.getElementById("cartdiv")
-var cartstate = 0;
 
-document.getElementById("cart").addEventListener("click", function(){
-    if(cartstate == 0){
-    document.getElementById("cartdiv").style.left = "85px";
-    cartstate = 1;
-    }else{
-    document.getElementById("cartdiv").style.left = "-600px";
-    cartstate = 0;
-    }
+var cartdiv = document.getElementById("cartdiv");
+
+document.getElementById("cart").addEventListener("click", function() {
+    cartdiv.classList.toggle("active");
 });
 
-function addToCart(elementid){
-    var product = productsArray.find(function(p){
-        return p.id = elementid;
+function addToCart(elementid) {
+    var product = productsArray.find(function(p) {
+        return p.id == elementid;
     });
-    
+
+    if (!product) return;
+
     cartarray.push(product);
     drawCart();
 }
 
-function removeFromCart(productid){
+function removeFromCart(productid) {
+    var index = cartarray.findIndex(function(p) {
+        return p.id == productid;
+    });
 
+    if (index !== -1) {
+        cartarray.splice(index, 1);
+    }
+
+    drawCart();
 }
 
-function drawCart(){
-cartdiv.innerHTML = ' '
-    cartarray.forEach(element => {
-    var productInCartDiv = document.createElement("div")
-    productInCartDiv.innerHTML =`
-    <img src="${element.photo_url}" alt="Product">
+function drawCart() {
+    cartdiv.innerHTML = `
+        <h2 class="cart-title">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Your Cart
+        </h2>
+    `;
+
+    if (cartarray.length === 0) {
+        cartdiv.innerHTML += `
+            <p class="cart-empty">Your cart is empty!</p>
+        `;
+        return;
+    }
+
+    var total = 0;
+
+    cartarray.forEach(function(element) {
+        total += Number(element.price) || 0;
+
+        var productInCartDiv = document.createElement("div");
+        productInCartDiv.classList.add("cart-product");
+
+        productInCartDiv.innerHTML = `
+            <img src="${element.photo_url}" alt="Product">
 
             <div class="cart-info">
                 <h3>${element.name}</h3>
@@ -109,8 +132,16 @@ cartdiv.innerHTML = ' '
                 onclick="removeFromCart(${element.id})">
                 <i class="fa-solid fa-trash"></i>
             </button>
-    `
-        cartdiv.append(productInCartDiv);
+        `;
+
+        cartdiv.appendChild(productInCartDiv);
     });
-    console.log(cartarray);
+
+    var totalDiv = document.createElement("div");
+    totalDiv.classList.add("cart-total");
+    totalDiv.innerHTML = `
+        Total: ${total.toFixed(2)}
+    `;
+
+    cartdiv.appendChild(totalDiv);
 }
