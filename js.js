@@ -74,15 +74,27 @@ document.getElementById("cart").addEventListener("click", function() {
 });
 
 function addToCart(elementid) {
+    var productCart = cartarray.find(function(p) {
+        return p.id == elementid;
+
+    });
+    if(productCart==undefined){
+
     var product = productsArray.find(function(p) {
         return p.id == elementid;
+
     });
 
-    if (!product) return;
+    if (!product) {return};
 
     cartarray.push(product);
     drawCart();
 }
+else{
+    
+}
+}
+console.log(addToCart(-10));
 
 function removeFromCart(productid) {
     var index = cartarray.findIndex(function(p) {
