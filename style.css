@@ -33,7 +33,6 @@ body {
     min-height: 100vh;
 }
 
-/* HEADER */
 
 header {
     background: rgba(0, 16, 91, 0.9);
@@ -59,7 +58,7 @@ header h1 {
         0 0 35px rgba(0, 198, 255, 0.6);
 }
 
-/* NAVBAR */
+
 
 .navbar {
     width: 85px;
@@ -89,14 +88,14 @@ header h1 {
     filter: drop-shadow(0 0 10px var(--cyan));
 }
 
-/* MAIN */
+
 
 main {
     margin-left: 85px;
     padding: 130px 40px 50px;
 }
 
-/* PRODUCT GRID */
+
 
 .product-grid {
     display: grid;
@@ -106,7 +105,7 @@ main {
     margin: 0 auto;
 }
 
-/* PRODUCT CARD */
+
 
 .product {
     position: relative;
@@ -163,7 +162,7 @@ main {
     line-height: 1.7;
 }
 
-/* PRODUCT IMAGE */
+
 
 .product img {
     width: 100%;
@@ -180,7 +179,7 @@ main {
     box-shadow: 0 0 15px rgba(0, 198, 255, 0.25);
 }
 
-/* PRICE */
+
 
 .price {
     margin-top: auto;
@@ -202,7 +201,7 @@ main {
     text-shadow: 0 0 10px rgba(152, 232, 222, 0.4);
 }
 
-/* PRODUCT BUTTONS */
+
 
 .product button {
     background: transparent;
@@ -222,7 +221,7 @@ main {
     box-shadow: 0 0 20px rgba(0, 198, 255, 0.5);
 }
 
-/* CREATOR SIDEBAR */
+
 
 .creator-sidebar {
     position: fixed;
@@ -260,7 +259,7 @@ main {
     transition: right 0.4s ease;
 }
 
-/* OPEN SIDEBAR */
+
 
 .creator-sidebar.right300 {
     right: 0;
@@ -270,7 +269,7 @@ main {
     right: 0;
 }
 
-/* SIDEBAR TITLE */
+
 
 .creator-sidebar h2:first-child {
     width: 100%;
@@ -288,7 +287,6 @@ main {
         0 0 15px rgba(0, 198, 255, 0.5);
 }
 
-/* SELLER AVATAR */
 
 .creator-sidebar img {
     width: 125px;
@@ -313,7 +311,7 @@ main {
     box-shadow: 0 0 30px var(--cyan);
 }
 
-/* SELLER NAME */
+
 
 .creator-sidebar h2 {
     color: var(--cyan-light);
@@ -323,7 +321,7 @@ main {
     text-shadow: 0 0 8px rgba(9, 241, 255, 0.4);
 }
 
-/* SELLER INFORMATION */
+
 
 .creator-sidebar p {
     width: 100%;
@@ -341,8 +339,6 @@ main {
 
     padding: 12px;
 }
-
-/* SIDEBAR BUTTONS */
 
 .creator-sidebar button {
     width: 100%;
@@ -384,7 +380,7 @@ main {
     border-radius: 10px;
 }
 
-/* CART */
+
 
 #cartdiv {
     position: fixed;
@@ -408,7 +404,7 @@ main {
     overflow-y: auto;
 }
 
-/* SCROLLBAR */
+
 
 ::-webkit-scrollbar {
     width: 9px;
@@ -427,7 +423,7 @@ main {
     background: var(--cyan);
 }
 
-/* MOBILE */
+
 
 @media (max-width: 950px) {
     .product-grid {
