@@ -601,3 +601,9 @@ main {
         left: 65px;
     }
 }
+
+.alertify-notifier .ajs-message.ajs-custom {
+    color: #00c6ff;
+    background-color: #00105B;
+    border-color: #00c6ff;
+}

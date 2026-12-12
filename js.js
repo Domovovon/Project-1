@@ -5,9 +5,16 @@ var productsArray = [];
 var cartarray = [];
 var sellerFlag = 0;
 
-var url = "https://robocode-json.artem4ikk02.workers.dev/Domovovon/Project-1"
+var url = "https://project1-ca55.restdb.io/rest";
 
-fetch(url + "/products")
+fetch(url + "/products",{
+    method : "GET",
+    headers : {
+        'content-type': "application/json",
+        'x-apikey': "6b1d8452e113880c557ac2a0",
+        'cache-control': "no-cache"
+    }
+})
 .then(async function(response){
     var products = await response.json()
     productsArray = [];
@@ -20,7 +27,7 @@ fetch(url + "/products")
                 <p>${element.description}</p>
                 <div class="price">
                 <span>Price</span>
-                <h2>${element.price}</h2>
+                <h2>${element.price}$</h2>
                 </div>
                 <img src="${element.photo_url}">
                 <button onclick="addToCart(${element.id})"><center><h1>Add to cart</h1></center></button>
@@ -39,12 +46,17 @@ console.log(seller)
 function sellerProfile(id, aId) {
     $(CreatorSidebar).addClass("right300");
 
-    var url = "https://robocode-json.artem4ikk02.workers.dev/Domovovon/Project-1";
-
-    fetch(url + "/users")
+    fetch(url + "/userss",{
+    method : "GET",
+    headers : {
+        'content-type': "application/json",
+        'x-apikey': "6b1d8452e113880c557ac2a0",
+        'cache-control': "no-cache"
+    }
+    })
     .then(async function(response) {
         var users = await response.json();
-        var user = users.find(user => user.id == aId);
+        var user = users.find(user => user.idid == aId);
 
         if (user) {
             CreatorSidebar.innerHTML = `
@@ -75,13 +87,13 @@ document.getElementById("cart").addEventListener("click", function() {
 
 function addToCart(elementid) {
     var productCart = cartarray.find(function(p) {
-        return p.id == elementid;
+        return p._id == elementid;
 
     });
     if(productCart==undefined){
 
     var product = productsArray.find(function(p) {
-        return p.id == elementid;
+        return p._id == elementid;
 
     });
 
@@ -91,14 +103,14 @@ function addToCart(elementid) {
     drawCart();
 }
 else{
-    
+    alertify.notify('This product is already in your cart!', 'custom', 1.75);
 }
 }
 console.log(addToCart(-10));
 
 function removeFromCart(productid) {
     var index = cartarray.findIndex(function(p) {
-        return p.id == productid;
+        return p._id == productid;
     });
 
     if (index !== -1) {
@@ -141,7 +153,7 @@ function drawCart() {
             </div>
 
             <button class="remove-cart"
-                onclick="removeFromCart(${element.id})">
+                onclick="removeFromCart(${element._id})">
                 <i class="fa-solid fa-trash"></i>
             </button>
         `;
