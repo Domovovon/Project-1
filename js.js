@@ -36,23 +36,31 @@ fetch(url + "/products")
 
 })
 console.log(seller)
-function sellerProfile(id,aId){    
-    console.log(CreatorSidebar);
-    $(CreatorSidebar).toggleClass("right300");
-    var url = "https://robocode-json.artem4ikk02.workers.dev/Domovovon/Project-1"
+function sellerProfile(id, aId) {
+    $(CreatorSidebar).addClass("right300");
 
-fetch(url + "/users")
-.then(async function(response){
-    var users = await response.json()
-    var user = users.find(user => user.id === aId);
-   if (user) {
-       // Populate the sidebar with user information
-       CreatorSidebar.innerHTML = `
-           <h2>${user.name}</h2>
-           <p>Email: ${user.email}</p>`;
-           //<img src="${user.photo_url}" alt="${user.name}">
-       
-   }
+    var url = "https://robocode-json.artem4ikk02.workers.dev/Domovovon/Project-1";
+
+    fetch(url + "/users")
+    .then(async function(response) {
+        var users = await response.json();
+        var user = users.find(user => user.id == aId);
+
+        if (user) {
+            CreatorSidebar.innerHTML = `
+                <h2>Seller profile</h2>
+
+                <img src="${user.photo_url}" alt="${user.name}">
+
+                <h2>${user.name}</h2>
+
+                <p>${user.email}</p>
+
+                <button onclick="$('.creator-sidebar').removeClass('right300')">
+                    Close profile
+                </button>
+            `;
+        }
 
 
 });

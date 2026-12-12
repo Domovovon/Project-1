@@ -4,21 +4,21 @@
             "id": 1,
             "name": "Toby Fox",
             "email": "tobyfox[BIG_SHOT]@gmail.com",
-            "photo_url": "https://static.wikia.nocookie.net/p__/images/e/e3/Flowery_Battle.png/revision/latest?cb=20260818203015&path-prefix=protagonist",
+            "photo_url": "https://i.scdn.co/image/ab67616100005174cce32307d0f312e8faf01bae",
             "balance": -1
         },
         {
             "id": 2,
             "name": "Chad and Jaren",
             "email": "cupheadbusisness@gmail.com",
-            "photo_url": "https://example.com/photo2.jpg",
+            "photo_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSToa5X0umhuLw7OvUtiq8Wu_XVqSPOhfHDYlgq1Be7kg&s=10",
             "balance": 2000
         },
         {
             "id": 3,
             "name": "Zote",
             "email": "ZoteB0aT_C-of-S0rr0w@gmail.com",
-            "photo_url": "https://i.scdn.co/image/ab67616100005174cce32307d0f312e8faf01bae",
+            "photo_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn-NkCiXT0PE8NYfCi8canrFzXDDATm6BlkiEOg4xa5A&s=10",
             "balance": 15616071072,
             "creator": "toby"
         },
