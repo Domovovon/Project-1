@@ -81,10 +81,8 @@ function sellerProfile(id, aId) {
 
 
 var cartdiv = document.getElementById("cartdiv");
+var adddiv = document.getElementById("adddiv");
 
-document.getElementById("cart").addEventListener("click", function() {
-    cartdiv.classList.toggle("active");
-});
 
 function addToCart(elementid) {
     var productCart = cartarray.find(function(p) {
@@ -172,3 +170,17 @@ function drawCart() {
 
     cartdiv.appendChild(totalDiv);
 }
+
+
+
+document.getElementById("cart").addEventListener("click", function () {
+    adddiv.classList.remove("active");
+    $(".creator-sidebar").removeClass("right300");
+    cartdiv.classList.toggle("active");
+});
+
+document.getElementById("add").addEventListener("click", function () {
+    cartdiv.classList.remove("active");
+    $(".creator-sidebar").removeClass("right300");
+    adddiv.classList.toggle("active");
+});
