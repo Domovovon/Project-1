@@ -30,13 +30,14 @@ fetch(url + "/products",{
                 <h2>${element.price}$</h2>
                 </div>
                 <img src="${element.photo_url}">
-                <button onclick="addToCart(${element.id})"><center><h1>Add to cart</h1></center></button>
+                <button onclick="addToCart('${element._id}')"><center><h1>Add to cart</h1></center></button>
                 <button><center><h1 class="seller" onclick="sellerProfile(${element.authorid},${element.authorid})">See seller profile</h1></center></button>
 
 
         `
 
-        productsArray.push(element)
+        productsArray.push(element);
+        console.log(productsArray);
         productGrid.appendChild(productDiv)
 
     });
@@ -87,6 +88,8 @@ document.getElementById("cart").addEventListener("click", function() {
 
 function addToCart(elementid) {
     var productCart = cartarray.find(function(p) {
+        console.log(p._id);
+        console.log(elementid);
         return p._id == elementid;
 
     });
@@ -153,7 +156,7 @@ function drawCart() {
             </div>
 
             <button class="remove-cart"
-                onclick="removeFromCart(${element._id})">
+                onclick="removeFromCart('${element._id}')">
                 <i class="fa-solid fa-trash"></i>
             </button>
         `;
